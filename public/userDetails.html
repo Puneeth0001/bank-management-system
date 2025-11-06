@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Account Details</title>
+    <style>
+        /* General reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Main container styling */
+        .container {
+            background-color: #fff;
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        /* Title styling */
+        h2 {
+            color: #0a6b94;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        /* Information paragraph styling */
+        p {
+            font-size: 1.2rem;
+            color: #444;
+            margin: 10px 0;
+        }
+
+        /* Highlight the information */
+        p strong {
+            color: #333;
+        }
+
+        /* Button styling */
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            color: #fff;
+            background-color: #0a6b94;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #084b66;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+
+            button {
+                font-size: 0.9rem;
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Account Details</h2>
+        <p><strong>Full Name:</strong> <span id="fullName"></span></p>
+        <p><strong>Address:</strong> <span id="address"></span></p>
+        <p><strong>Email:</strong> <span id="email"></span></p>
+        <p><strong>Phone:</strong> <span id="phone"></span></p>
+        <p><strong>Date of Birth:</strong> <span id="dob"></span></p>
+        <p><strong>Account Number:</strong> <span id="accountNumber"></span></p>
+        <button onclick="goBack()">Back</button>
+    </div>
+
+    <script>
+        // ✅ Retrieve stored user details
+        const userDetails = JSON.parse(localStorage.getItem("userDetails"));
+
+        if (userDetails) {
+            document.getElementById("fullName").textContent = userDetails.fullName;
+            document.getElementById("address").textContent = userDetails.address;
+            document.getElementById("email").textContent = userDetails.email;
+            document.getElementById("phone").textContent = userDetails.phone;
+            document.getElementById("dob").textContent = userDetails.dob;
+            document.getElementById("accountNumber").textContent = userDetails.accountNumber;
+        } else {
+            alert("No user details found!");
+            window.location.href = "register.html";
+        }
+
+        // ✅ Back button → go to page.html (your main/home page)
+        function goBack() {
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

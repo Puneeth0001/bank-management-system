@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Pesu Bank</title>
+    <link rel="icon" href="../assets/img/logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/logres.css">
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+    <style>
+        .profile-box {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .profile-box .profile-info {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .profile-box .profile-info div {
+            margin-bottom: 15px;
+        }
+
+        .profile-box .profile-info strong {
+            color: #007bff;
+        }
+
+        .profile-box .btn-danger {
+            background-color: #d9534f;
+            border: none;
+            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: background-color 0.3s ease;
+        }
+
+        .profile-box .btn-danger:hover {
+            background-color: #c9302c;
+        }
+
+        /* Logo Image Styles */
+        .profile-logo img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #007bff;
+            padding: 5px;
+        }
+    </style>
+</head>
+
+<body class="body-color body-whole">
+
+    <!-- Top Left Ellipse -->
+    <div class="position-absolute start-0 m-0 p-0"><img src="../assets/img/login-top-left.png" alt=""></div>
+
+    <div class="container">
+        <div class="row">
+            <!-- Profile Section -->
+            <div class="col-lg-6 d-flex align-items-center justify-content-center" style="height: 100vh;">
+                <div class="col-7">
+                    <div class="text-center mb-5 d-block d-lg-none">
+                        <a href="home.php"><img src="../assets/img/logo.png" height="80px" class="zoom-on-hover" alt="logo"></a>
+                    </div>
+                    <div class="col-md-12 fw-bold mb-5 text-center login-header">Your Profile</div>
+
+                    <!-- Profile Box -->
+                    <div class="profile-box">
+                        <div class="text-center mb-4">
+                            <img src="../assets/img/logo.png" class="rounded-circle border border-primary p-2" width="120px" height="120px" alt="Profile Logo">
+                        </div>
+
+                        <div class="profile-info">
+                            <div class="mb-3">
+                                <strong class="login-label">Full Name:</strong>
+                                <span id="full-name">Loading...</span>
+                            </div>
+                            <div class="mb-3">
+                                <strong class="login-label">Account Number:</strong>
+                                <span id="account-number">Loading...</span>
+                            </div>
+                            <div class="mb-3">
+                                <strong class="login-label">Email:</strong>
+                                <span id="email">Loading...</span>
+                            </div>
+                            <div class="mb-3">
+                                <strong class="login-label">Address:</strong>
+                                <span id="address">Loading...</span>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <button class="btn btn-danger rounded-4 mb-4 elevatedButton" onclick="logout()">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hidden Logo Section -->
+            <div class="col-lg-6 align-items-center justify-content-center pb-5 d-none d-lg-flex"
+                style="height: 100vh; background-position: right;">
+                <a href="../index.php"><img src="../assets/img/logo.png" class="zoom-on-hover" alt="Pesu Bank Logo"></a>
+                <!-- Profile Side Block -->
+                <div class="login-block"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Left Ellipse -->
+    <div class="position-absolute fixed-bottom m-0 p-0"><img src="../assets/img/login-btm-left.png" alt=""></div>
+
+    <script>
+        // Retrieve user data from sessionStorage
+        const fullName = sessionStorage.getItem("fullName");
+        const accountNumber = sessionStorage.getItem("accountNumber");
+        const email = sessionStorage.getItem("email");
+        const address = sessionStorage.getItem("address");
+
+        // Set user data on profile page
+        document.getElementById("full-name").textContent = fullName || "N/A";
+        document.getElementById("account-number").textContent = accountNumber || "N/A";
+        document.getElementById("email").textContent = email || "N/A";
+        document.getElementById("address").textContent = address || "N/A";
+
+        // Logout function
+        function logout() {
+            sessionStorage.clear(); // Clear session data
+            window.location.href = "login.html"; // Redirect to login page
+        }
+    </script>
+
+    <script src="../assets/js/bootstrap.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banking Services</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #333;
+      background: url('bank-image.jpg') no-repeat center center/cover;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 20px 0;
+      font-size: 2rem;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .container {
+      margin-top: 50px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .image-container {
+      width: 280px;
+      height: 280px;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .image-container:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .buttons {
+      margin-top: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .button {
+      background: #004085;
+      color: #fff;
+      padding: 15px 30px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .button:hover {
+      background: #007bff;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .bottom-button {
+      margin-top: 60px;
+      background: #28a745;
+      color: white;
+      padding: 15px 30px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .bottom-button:hover {
+      background: #218838;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    footer {
+      width: 100%;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.8);
+      color: #f8f9fa;
+      padding: 15px 0;
+      font-size: 0.9rem;
+      position: absolute;
+      bottom: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    Welcome to Our Bank Services
+  </header>
+
+  <div class="container">
+    <div class="image-container">
+      <img src="img1.webp" alt="Service Image 1">
+    </div>
+    <div class="image-container">
+      <img src="img2.jpg" alt="Service Image 2">
+    </div>
+    <div class="image-container">
+      <img src="img3.jpg" alt="Service Image 3">
+    </div>
+    <div class="image-container">
+      <img src="img5.png" alt="Service Image 4">
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="button" onclick="redirectToDeposit()">Add Money</button>
+    <button class="button" onclick="redirectToBalanceEnquiry()">Balance Enquiry</button>
+    <button class="button" onclick="redirectToSendMoney()">Send Money</button>
+    <button class="button" onclick="redirectToLoans()">About Loans</button>
+    <button class="button" onclick="redirectToInterest()">Rate of Interest</button>
+  </div>
+
+  <button class="bottom-button" onclick="redirectToHome()">Back to Home</button>
+
+  <footer>
+    &copy; 2024 Pesu Bank. All rights reserved.
+  </footer>
+
+  <script>
+    function redirectToBalanceEnquiry() {
+      window.location.href = "balance.html";
+    }
+
+    function redirectToSendMoney() {
+      window.location.href = "send.html";
+    }
+
+    function redirectToLoans() {
+      window.location.href = "loans.html";
+    }
+
+    function redirectToInterest() {
+      window.location.href = "intrest.html";
+    }
+
+    function redirectToDeposit() {
+      window.location.href = "Deposit.html";
+    }
+
+    function redirectToHome() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+
+</html>

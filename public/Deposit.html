@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Money - Pesu Bank</title>
+    <link rel="icon" href="../assets/img/logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/logres.css">
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+    <style>
+        /* Additional styles to match the Add Money page format */
+        .form-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .form-container h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #004085;
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-field input:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #004085, #007bff);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(45deg, #003d75, #0056b3);
+            transform: translateY(-2px);
+        }
+
+        .back-btn {
+            margin-top: 15px;
+            background: linear-gradient(45deg, #6c757d, #495057);
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(45deg, #495057, #343a40);
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+
+<body class="body-color body-whole">
+
+    <!-- Top Left Ellipse -->
+    <div class="position-absolute start-0 m-0 p-0"><img src="../assets/img/login-top-left.png" alt=""></div>
+
+    <div class="container">
+        <div class="row">
+            <!-- Add Money Form Section -->
+            <div class="col-lg-6 d-flex align-items-center justify-content-center" style="height: 100vh;">
+                <div class="col-7">
+                    <div class="text-center mb-5 d-block d-lg-none">
+                        <a href="home.php"><img src="../assets/img/logo.png" height="80px" class="zoom-on-hover"
+                                alt="logo"></a>
+                    </div>
+                    <div class="col-md-12 fw-bold mb-5 text-center login-header">Add Money to Your Account</div>
+
+                    <!-- Success Message -->
+                    <div id="success-message" class="alert alert-success d-none text-center" role="alert">
+                        Money added successfully!
+                    </div>
+                    <!-- Error Message -->
+                    <div id="error-message" class="alert alert-danger d-none text-center" role="alert">
+                        Invalid account number, password, or amount!
+                    </div>
+
+                    <form id="addMoneyForm">
+                        <div class="mb-2">
+                            <label for="account-number" class="form-label text-black login-label">Account Number</label>
+                            <input type="text" class="form-control rounded-4 textfield" id="account-number" name="account-number" required>
+                        </div>
+                        <div class="mb-2">
+                            <label for="password" class="form-label text-black login-label">Password</label>
+                            <input type="password" class="form-control rounded-4 textfield" id="password" name="password" required>
+                        </div>
+                        <div class="mb-5">
+                            <label for="amount" class="form-label text-black login-label">Amount to Add</label>
+                            <input type="number" class="form-control rounded-4 textfield" id="amount" name="amount" required>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary rounded-4 mb-4 elevatedButton">
+                                Add Money
+                            </button>
+                        </div>
+                    </form>
+                    <p class="mt-4 login-label text-center">Want to go back? <a href="index.html" class="no-underline">Back</a></p>
+
+                    <!-- Social Icons -->
+                    <div class="container mt-4">
+                        <div class="row justify-content-center">
+                            <div class="col-auto">
+                                <a href="https://facebook.com/sawongam">
+                                    <img src="../assets/img/fb-icon.png" height="24px" class="zoom-on-hover" alt="facebook">
+                                </a>
+                            </div>
+                            <div class="col-auto">
+                                <a href="#">
+                                    <img src="../assets/img/whats-icon.png" height="24px" class="zoom-on-hover" alt="whatsapp">
+                                </a>
+                            </div>
+                            <div class="col-auto">
+                                <a href="#">
+                                    <img src="../assets/img/tel-icon.png" height="24px" class="zoom-on-hover" alt="telegram">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hidden Logo Section -->
+            <div class="col-lg-6 align-items-center justify-content-center pb-5 d-none d-lg-flex"
+                style="height: 100vh; background-position: right;">
+                <a href="../index.php"><img src="../assets/img/logo.png" class="zoom-on-hover" alt="Sawongam Logo"></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Left Ellipse -->
+    <div class="position-absolute fixed-bottom m-0 p-0"><img src="../assets/img/login-btm-left.png" alt=""></div>
+
+    <script>
+        document.getElementById("addMoneyForm").addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const accountNumber = document.getElementById("account-number").value;
+            const password = document.getElementById("password").value;
+            const amount = document.getElementById("amount").value;
+
+            try {
+                const response = await fetch('/add-money', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ accountNumber, password, amount }),
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById("success-message").classList.remove("d-none");
+                    document.getElementById("error-message").classList.add("d-none");
+
+                    // Display success message with new balance
+                    setTimeout(() => {
+                        window.location.href = "index.html"; // Redirect to profile page
+                    }, 2000);
+                } else {
+                    document.getElementById("error-message").classList.remove("d-none");
+                    document.getElementById("success-message").classList.add("d-none");
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                alert("An unexpected error occurred. Please try again later.");
+            }
+        });
+    </script>
+
+    <script src="../assets/js/bootstrap.min.js"></script>
+</body>
+
+</html>
